@@ -1,0 +1,25 @@
+# Demostración local de la arquitectura "nube": aplicación + base de datos PostgreSQL.
+# Uso: crear un archivo .env con DJANGO_SECRET_KEY y FIELD_ENCRYPTION_KEY y ejecutar: docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gymflow
+      POSTGRES_USER: gymflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cambia-esto}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  web:
+    build: .
+    depends_on: [db]
+    ports: ["8000:8000"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DJANGO_SSL_REDIRECT: "0"
+      POSTGRES_DB: gymflow
+      POSTGRES_USER: gymflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cambia-esto}
+      POSTGRES_HOST: db
+volumes:
+  pgdata:

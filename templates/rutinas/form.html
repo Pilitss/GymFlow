@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Nueva rutina · GymFlow{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Crear y asignar rutina</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_div }}
+    <h2>Ejercicios</h2>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<div class="errorlist">{{ formset.non_form_errors }}</div>{% endif %}
+    {% for f in formset %}<fieldset class="card">{{ f.as_div }}</fieldset>{% endfor %}
+    <button class="btn">Guardar y asignar</button>
+  </form>
+</div>
+{% endblock %}

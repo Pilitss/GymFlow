@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h1>Hola, {{ user.nombre }}</h1><p>Rol: {{ user.get_role_display }}</p></div>
+
+{% if user.role == 'GYMUSER' %}
+  {% if notificaciones %}
+  <div class="card"><h2>Notificaciones</h2>
+    <ul>{% for n in notificaciones %}<li>{{ n.mensaje }}</li>{% endfor %}</ul>
+    <form method="post" action="{% url 'notificaciones_leer' %}">{% csrf_token %}<button class="btn sec">Marcar como leídas</button></form>
+  </div>
+  {% endif %}
+  <div class="card"><h2>Mis rutinas activas</h2>
+    {% for r in rutinas %}<p><a href="{% url 'rutina_detalle' r.pk %}">{{ r.objetivo }}</a> · entrenador {{ r.entrenador.nombre }}</p>
+    {% empty %}<p>Aún no tienes rutinas. Tu entrenador te asignará una.</p>{% endfor %}
+  </div>
+{% elif user.role == 'ENTRENADOR' %}
+  <div class="card"><h2>Resumen</h2><p>Clientes con rutina: <strong>{{ n_clientes }}</strong></p>
+    <a class="btn" href="{% url 'rutina_crear' %}">Crear y asignar rutina</a></div>
+  <div class="card"><h2>Últimas rutinas</h2>
+    {% for r in rutinas %}<p><a href="{% url 'rutina_detalle' r.pk %}">{{ r.objetivo }}</a> · {{ r.cliente.nombre }}</p>{% empty %}<p>Sin rutinas todavía.</p>{% endfor %}
+  </div>
+{% elif user.role == 'GYMESPACIO' %}
+  <div class="card"><h2>Membresía Pro</h2>
+    {% if suscripcion %}<p>Estado: <strong>{{ suscripcion.get_estado_display }}</strong></p>{% else %}<p>Aún no registras la Versión Pro.</p>{% endif %}
+    <a class="btn" href="{% url 'pro' %}">Gestionar suscripción</a></div>
+{% else %}
+  <div class="card"><p>Usa el panel de administración para gestionar máquinas, usuarios y revisar el registro de auditoría.</p></div>
+{% endif %}
+{% endblock %}

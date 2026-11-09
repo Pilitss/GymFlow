@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Registrar progreso</h1>
+  <p>{{ item.ejercicio.nombre }} · meta {{ item.series }}x{{ item.repeticiones }}</p>
+  <form method="post" novalidate>{% csrf_token %}{{ form.as_div }}<button class="btn">Guardar</button></form>
+</div>
+{% endblock %}

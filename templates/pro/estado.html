@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Versión Pro · GymEspacio</h1>
+  {% if suscripcion %}
+    <p>Estado: <strong>{{ suscripcion.get_estado_display }}</strong>
+    {% if suscripcion.vigente_hasta %} · vigente hasta {{ suscripcion.vigente_hasta|date:"d/m/Y" }}{% endif %}</p>
+    {% if suscripcion.estado == 'PENDIENTE' %}
+      <form method="post" action="{% url 'pro_pago' suscripcion.pk %}">{% csrf_token %}<button class="btn">Realizar pago (simulado)</button></form>
+    {% elif suscripcion.vigente %}<p>Membresía verificada: vigente.</p>
+    {% else %}<form method="post" action="{% url 'pro_registro' %}">{% csrf_token %}<button class="btn">Renovar registro Pro</button></form>{% endif %}
+  {% else %}
+    <p>Aún no has registrado la Versión Pro.</p>
+    <form method="post" action="{% url 'pro_registro' %}">{% csrf_token %}<button class="btn">Registro Pro</button></form>
+  {% endif %}
+</div>
+{% endblock %}

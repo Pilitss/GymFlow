@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mis clientes</h1>
+<table><tr><th>Nombre</th><th>Correo</th><th></th></tr>
+{% for c in clientes %}<tr><td>{{ c.nombre }}</td><td>{{ c.email }}</td><td><a href="{% url 'revisar_progreso' c.pk %}">Revisar progreso</a></td></tr>
+{% empty %}<tr><td colspan="3">Aún no tienes clientes con rutinas asignadas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

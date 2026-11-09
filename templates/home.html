@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Entrena con guía, no a ciegas</h1>
+  <p>GymFlow te muestra cómo usar cada máquina, te asigna rutinas personalizadas y registra tu progreso.</p>
+  <a class="btn" href="{% url 'registro' %}">Crear mi cuenta</a>
+  <a class="btn sec" href="{% url 'login' %}">Ya tengo cuenta</a>
+</div>
+{% endblock %}

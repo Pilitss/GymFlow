@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ maquina.nombre }} · GymFlow{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ maquina.nombre }}</h1>
+  {% if maquina.embed_url %}
+    <div class="video"><iframe src="{{ maquina.embed_url }}" title="Tutorial {{ maquina.nombre }}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+  {% elif maquina.video_url %}
+    <p><a class="btn" href="{{ maquina.video_url }}" target="_blank" rel="noopener noreferrer">Ver video tutorial</a></p>
+  {% endif %}
+  <p>{{ maquina.descripcion|linebreaksbr }}</p>
+  <a class="btn sec" href="{% url 'maquinas' %}">Volver</a>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Ingresar · GymFlow{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Ingresar</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_div }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn">Ingresar</button>
+  </form>
+</div>
+{% endblock %}

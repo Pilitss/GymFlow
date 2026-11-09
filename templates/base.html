@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GymFlow{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/gymflow.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'home' %}">Gym<span>Flow</span></a>
+  <nav>
+  {% if user.is_authenticated %}
+    <a href="{% url 'dashboard' %}">Inicio{% if n_no_leidas %} <span class="badge">{{ n_no_leidas }}</span>{% endif %}</a>
+    <a href="{% url 'maquinas' %}">Máquinas</a>
+    {% if user.role == 'GYMUSER' %}
+      <a href="{% url 'rutinas' %}">Mis rutinas</a><a href="{% url 'bitacora' %}">Bitácora</a>
+    {% elif user.role == 'ENTRENADOR' %}
+      <a href="{% url 'rutinas' %}">Rutinas</a><a href="{% url 'rutina_crear' %}">Nueva rutina</a><a href="{% url 'clientes' %}">Clientes</a>
+    {% elif user.role == 'GYMESPACIO' %}
+      <a href="{% url 'pro' %}">Versión Pro</a>
+    {% endif %}
+    <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Salir ({{ user.nombre }})</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Ingresar</a><a href="{% url 'registro' %}">Registrarse</a>
+  {% endif %}
+  </nav>
+</header>
+<main>
+{% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer>GymFlow · prototipo académico INACAP · Ingeniería de Software</footer>
+</body>
+</html>

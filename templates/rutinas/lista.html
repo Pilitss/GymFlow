@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if user.role == 'ENTRENADOR' %}Rutinas que he asignado{% else %}Mis rutinas{% endif %}</h1>
+<table><tr><th>Objetivo</th><th>{% if user.role == 'ENTRENADOR' %}Cliente{% else %}Entrenador{% endif %}</th><th>Fecha</th><th>Estado</th></tr>
+{% for r in rutinas %}
+<tr><td><a href="{% url 'rutina_detalle' r.pk %}">{{ r.objetivo }}</a></td>
+<td>{% if user.role == 'ENTRENADOR' %}{{ r.cliente.nombre }}{% else %}{{ r.entrenador.nombre }}{% endif %}</td>
+<td>{{ r.fecha|date:"d/m/Y" }}</td><td>{% if r.activa %}Activa{% else %}Inactiva{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">Sin rutinas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

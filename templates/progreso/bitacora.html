@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mi bitácora</h1>
+<table><tr><th>Fecha</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Peso (kg)</th><th>Notas</th></tr>
+{% for r in registros %}
+<tr><td>{{ r.fecha|date:"d/m/Y H:i" }}</td><td>{{ r.item.ejercicio.nombre }}</td><td>{{ r.series_realizadas }}</td><td>{{ r.repeticiones_realizadas }}</td><td>{{ r.peso_corporal|default_if_none:"-" }}</td><td>{{ r.notas }}</td></tr>
+{% empty %}<tr><td colspan="6">Aún no registras progreso.</td></tr>{% endfor %}
+</table>
+{% endblock %}

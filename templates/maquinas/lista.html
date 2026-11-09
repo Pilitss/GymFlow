@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Máquinas · GymFlow{% endblock %}
+{% block content %}
+<h1>Máquinas y tutoriales</h1>
+<form method="get" class="card"><label for="q">Buscar</label><input id="q" name="q" value="{{ q }}" maxlength="100"><button class="btn">Buscar</button></form>
+<div class="grid">
+{% for m in maquinas %}
+  <div class="card"><h3>{{ m.nombre }}</h3><a class="btn sec" href="{% url 'maquina_detalle' m.pk %}">Ver tutorial</a></div>
+{% empty %}<p>No hay máquinas registradas.</p>{% endfor %}
+</div>
+{% endblock %}

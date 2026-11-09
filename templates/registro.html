@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Registro · GymFlow{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Crear cuenta de GymUser</h1>
+  <p class="helptext">Tus datos de peso y altura se almacenan cifrados. Te enviaremos un correo para confirmar tu cuenta.</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_div }}
+    <button class="btn">Registrarme</button>
+  </form>
+</div>
+{% endblock %}

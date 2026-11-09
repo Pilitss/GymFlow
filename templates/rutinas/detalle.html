@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ rutina.objetivo }}</h1>
+  <p>Cliente: {{ rutina.cliente.nombre }} · Entrenador: {{ rutina.entrenador.nombre }} · {{ rutina.fecha|date:"d/m/Y" }}</p>
+  <table><tr><th>Ejercicio</th><th>Series</th><th>Repeticiones</th><th></th></tr>
+  {% for it in rutina.items.all %}
+  <tr><td>{{ it.ejercicio.nombre }}
+      {% if it.ejercicio.maquina %}<br><a href="{% url 'maquina_detalle' it.ejercicio.maquina.pk %}">Ver tutorial de la máquina</a>{% endif %}</td>
+    <td>{{ it.series }}</td><td>{{ it.repeticiones }}</td>
+    <td>{% if user == rutina.cliente and rutina.activa %}<a class="btn sec" href="{% url 'registrar_progreso' it.pk %}">Registrar</a>{% endif %}</td></tr>
+  {% endfor %}</table>
+</div>
+{% endblock %}
