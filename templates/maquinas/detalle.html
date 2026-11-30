@@ -4,7 +4,7 @@
 <div class="card">
   <h1>{{ maquina.nombre }}</h1>
   {% if maquina.embed_url %}
-    <div class="video"><iframe src="{{ maquina.embed_url }}" title="Tutorial {{ maquina.nombre }}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+    <div class="video"><iframe src="{{ maquina.embed_url }}" title="Tutorial {{ maquina.nombre }}" loading="lazy"referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   {% elif maquina.video_url %}
     <p><a class="btn" href="{{ maquina.video_url }}" target="_blank" rel="noopener noreferrer">Ver video tutorial</a></p>
   {% endif %}
