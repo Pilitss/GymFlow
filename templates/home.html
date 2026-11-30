@@ -1,9 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card">
+<div class="card hero">
   <h1>Entrena con guía, no a ciegas</h1>
   <p>GymFlow te muestra cómo usar cada máquina, te asigna rutinas personalizadas y registra tu progreso.</p>
-  <a class="btn" href="{% url 'registro' %}">Crear mi cuenta</a>
-  <a class="btn sec" href="{% url 'login' %}">Ya tengo cuenta</a>
+  <div class="acciones">
+    <a class="btn" href="{% url 'registro' %}">Crear mi cuenta</a>
+    <a class="btn sec" href="{% url 'login' %}">Ya tengo cuenta</a>
+  </div>
+</div>
+<div class="features">
+  <div class="card"><h3>Tutoriales</h3><p>Video y descripción de cada máquina del gimnasio.</p></div>
+  <div class="card"><h3>Rutinas</h3><p>Planes asignados por tu entrenador según tu objetivo.</p></div>
+  <div class="card"><h3>Progreso</h3><p>Bitácora de series, repeticiones y peso corporal.</p></div>
+  <div class="card"><h3>Asistente</h3><p>FlowBot responde tus dudas de entrenamiento.</p></div>
 </div>
 {% endblock %}

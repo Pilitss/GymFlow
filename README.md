@@ -84,3 +84,14 @@ git branch -M main
 git remote add origin https://github.com/<usuario>/gymflow.git
 git push -u origin main
 ```
+
+## Confirmación de correo con Supabase (opcional)
+Si se definen `SUPABASE_URL` y `SUPABASE_ANON_KEY`, al registrarse Supabase Auth envía por correo un código de
+confirmación y el usuario lo ingresa en `/confirmar-codigo/`. Sin esas variables se usa el correo de Django (consola/SMTP).
+La contraseña real del usuario nunca se envía a Supabase.
+
+## Entrega: Render + Supabase (BD) + datos demo + chatbot con IA
+- **Render**: `render.yaml` y `build.sh` (ver guía de despliegue). Variables: `FIELD_ENCRYPTION_KEY`, `POSTGRES_*` (Supabase), `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `AI_API_KEY`.
+- **Base de datos Supabase**: se conecta con las variables `POSTGRES_*` existentes (`POSTGRES_SSLMODE=require`).
+- **Datos demo (≥1000 registros)**: `python manage.py seed_masivo` (idempotente; contraseña demo `GymFlow#Demo2026`).
+- **Chatbot con IA**: si se define `AI_API_KEY` (por defecto Groq, API compatible con OpenAI), FlowBot responde con IA; si falla o no hay clave, usa las respuestas por reglas.

@@ -1,7 +1,7 @@
 from django.urls import path
 from django.contrib.auth.views import LogoutView
 
-from . import views
+from . import chat_views, supabase_views, views
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -9,6 +9,7 @@ urlpatterns = [
     path("registro/", views.registro, name="registro"),
     path("registro/enviado/", views.registro_enviado, name="registro_enviado"),
     path("confirmar/<uidb64>/<token>/", views.confirmar_email, name="confirmar_email"),
+    path("confirmar-codigo/", supabase_views.confirmar_codigo, name="confirmar_codigo"),
     path("ingresar/", views.LoginVista.as_view(), name="login"),
     path("salir/", LogoutView.as_view(), name="logout"),
     path("panel/", views.dashboard, name="dashboard"),
@@ -22,6 +23,8 @@ urlpatterns = [
     path("bitacora/", views.bitacora, name="bitacora"),
     path("clientes/", views.clientes, name="clientes"),
     path("clientes/<int:cliente_id>/progreso/", views.revisar_progreso, name="revisar_progreso"),
+    path("asistente/", chat_views.chat, name="chat"),
+    path("asistente/enviar/", chat_views.chat_enviar, name="chat_enviar"),
     path("pro/", views.pro, name="pro"),
     path("pro/registro/", views.pro_registro, name="pro_registro"),
     path("pro/<int:pk>/pago/", views.pro_pago, name="pro_pago"),

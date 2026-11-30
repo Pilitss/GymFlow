@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Asistente · GymFlow{% endblock %}
+{% block content %}
+<div class="card chat" id="chat" data-url="{% url 'chat_enviar' %}" data-csrf="{{ csrf_token }}">
+  <div class="chat-head">
+    <div class="avatar">F</div>
+    <div><strong>FlowBot</strong><small>● Asistente de entrenamiento</small></div>
+  </div>
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    <div class="msg bot">¡Hola {{ user.nombre }}! Soy FlowBot. Pregúntame por máquinas, rutinas, calentamiento, descanso o tu IMC.</div>
+  </div>
+  <div class="chips" id="chat-chips">{% for s in sugerencias %}<button type="button" class="chip">{{ s }}</button>{% endfor %}</div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input id="chat-input" maxlength="300" placeholder="Escribe tu pregunta…" aria-label="Mensaje para FlowBot" required>
+    <button class="btn">Enviar</button>
+  </form>
+</div>
+<p class="aviso">FlowBot ofrece orientación general y no reemplaza a un profesional de la salud. Las conversaciones no se guardan.</p>
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

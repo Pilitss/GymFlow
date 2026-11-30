@@ -14,6 +14,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.views.decorators.http import require_POST
 
+from . import supabase_auth
 from .decorators import role_required
 from .forms import LoginForm, ProgresoForm, RegistroForm, RutinaForm, RutinaItemFormSet
 from .models import Maquina, Notificacion, RegistroProgreso, Rutina, RutinaEjercicio, Suscripcion, User
@@ -58,15 +59,26 @@ def registro(request):
             send_mail(
                 "Intento de registro en GymFlow",
                 "Alguien intentó registrar este correo, pero ya tienes una cuenta. Si fuiste tú, inicia sesión.",
-                settings.DEFAULT_FROM_EMAIL, [d["email"]],
+                settings.DEFAULT_FROM_EMAIL, [d["email"]], fail_silently=True,
             )
         else:
             user = User.objects.create_user(
                 email=d["email"], password=d["password1"], nombre=d["nombre"], role=R.GYMUSER,
                 peso_inicial=d["peso_inicial"], altura=d["altura"], is_active=False,
             )
-            _enviar_confirmacion(request, user)
+            if supabase_auth.activo():
+                try:
+                    supabase_auth.enviar_codigo(user.email)  # Supabase envía el correo con el código
+                except supabase_auth.SupabaseError:
+                    user.delete()
+                    messages.error(request, "No pudimos enviar el correo de confirmación. Inténtalo de nuevo en unos minutos.")
+                    return render(request, "registro.html", {"form": form})
+            else:
+                _enviar_confirmacion(request, user)
             audit(request, "REGISTRO", f"usuario={user.pk}", usuario=user)
+        if supabase_auth.activo():
+            request.session["confirmar_email"] = d["email"]
+            return redirect("confirmar_codigo")
         return redirect("registro_enviado")
     return render(request, "registro.html", {"form": form})
 

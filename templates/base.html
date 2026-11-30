@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1013">
 <title>{% block title %}GymFlow{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'css/gymflow.css' %}">
 </head>
@@ -20,6 +21,7 @@
     {% elif user.role == 'GYMESPACIO' %}
       <a href="{% url 'pro' %}">Versión Pro</a>
     {% endif %}
+    <a class="chat-link" href="{% url 'chat' %}">Asistente</a>
     <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Salir ({{ user.nombre }})</button></form>
   {% else %}
     <a href="{% url 'login' %}">Ingresar</a><a href="{% url 'registro' %}">Registrarse</a>

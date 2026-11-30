@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Confirmar cuenta · GymFlow{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Confirma tu correo</h1>
+  <p class="helptext">Te enviamos un código a tu correo. Ingrésalo aquí para activar tu cuenta (revisa también la carpeta de spam).</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_div }}
+    <button class="btn">Confirmar cuenta</button>
+  </form>
+</div>
+{% endblock %}
